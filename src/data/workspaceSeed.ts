@@ -387,7 +387,7 @@ export const INTEGRATIONS_CATALOG: IntegrationItem[] = [
     id: "zapier",
     name: "Zapier & Make",
     category: "Automatisation",
-    description: "Connectez Tooani à +250 outils métiers sans écrire une ligne de code.",
+    description: "Connectez Noormarket à +250 outils métiers sans écrire une ligne de code.",
     badge: "+250 apps",
     connected: true,
   },

@@ -34,7 +34,7 @@ export function InteractiveDemoWidget() {
         <div>
           <span className="home-badge">● Démonstration interactive sans inscription</span>
           <h2 className="mt-2 text-2xl font-black text-foreground">
-            Testez Tooani en direct avant de réserver votre démo
+            Testez Noormarket en direct avant de réserver votre démo
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Choisissez un scénario pour découvrir l'IA vocale, WhatsApp + Mobile Money ou le rappel
@@ -190,7 +190,7 @@ export function InteractiveDemoWidget() {
                 #CMD-4899 (95 000 FCFA).
               </div>
               <div className="ml-auto max-w-[85%] rounded-xl bg-primary p-3 text-primary-foreground">
-                <strong>Agent IA Tooani :</strong> Voici votre lien sécurisé Wave / Orange Money.
+                <strong>Agent IA Noormarket :</strong> Voici votre lien sécurisé Wave / Orange Money.
                 Dès validation, la livraison Dakar 24h est confirmée !
               </div>
               {step >= 1 && (
@@ -235,7 +235,7 @@ export function InteractiveDemoWidget() {
               Rappel auto sur appel manqué
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Lorsqu'un client appelle pendant un pic d'activité, Tooani déclenche en 5 secondes un
+              Lorsqu'un client appelle pendant un pic d'activité, Noormarket déclenche en 5 secondes un
               message WhatsApp + transfert à l'Agent IA.
             </p>
             <Button
@@ -263,7 +263,7 @@ export function InteractiveDemoWidget() {
             <div className="mt-3 rounded-lg bg-black/30 p-3 font-mono text-xs leading-relaxed">
               {ussdChoice === null && (
                 <>
-                  <p>Bienvenue chez Tooani CI (*380#)</p>
+                  <p>Bienvenue chez Noormarket CI (*380#)</p>
                   <p className="mt-1">1. Suivre ma commande</p>
                   <p>2. Payer par Mobile Money</p>
                   <p>3. Recevoir 500 FCFA Airtime démo</p>

@@ -59,7 +59,7 @@ export function AfricaHubView({
           <div className="min-h-[170px] rounded-xl bg-black/40 p-4 font-mono text-xs leading-relaxed">
             {currentScreen === "root" && (
               <>
-                <p className="font-bold text-brand-bright">Tooani USSD (*380#)</p>
+                <p className="font-bold text-brand-bright">Noormarket USSD (*380#)</p>
                 <p className="mt-2">1. Suivre une commande</p>
                 <p>2. Payer par Mobile Money</p>
                 <p>3. Demander un rappel conseiller</p>

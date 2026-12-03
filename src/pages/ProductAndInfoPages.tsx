@@ -44,7 +44,7 @@ const EXTRA_PRODUCT_DETAILS: Record<
     title: "Tous vos canaux réunis dans un seul espace",
     subtitle:
       "Centralisez appels, WhatsApp, SMS, emails et réseaux sociaux pour ne perdre aucune opportunité.",
-    image: "/images/tooani-multicanal-overview.png",
+    image: "/images/noormarket-multicanal-overview.png",
     features: MEGA_PRODUCTS[0].features,
   },
   "standard-telephonique-cloud": {
@@ -88,7 +88,7 @@ const EXTRA_PRODUCT_DETAILS: Record<
     features: MEGA_PRODUCTS[3].features,
   },
   crm: {
-    badge: "CRM Tooani",
+    badge: "CRM Noormarket",
     title: "Centralisez vos relations. Accélérez votre croissance.",
     subtitle:
       "Contacts 360°, pipeline de ventes et historique complet des appels, WhatsApp, SMS et emails.",
@@ -108,7 +108,7 @@ const EXTRA_PRODUCT_DETAILS: Record<
     title: "Pilotez votre performance en temps réel",
     subtitle:
       "Mesurez le volume d'appels, les temps de réponse, la délivrabilité et les conversions de votre équipe.",
-    image: "/images/tooani-multicanal-overview.png",
+    image: "/images/noormarket-multicanal-overview.png",
     features: MEGA_PRODUCTS[4].features,
   },
   "numeros-virtuels": {
@@ -142,7 +142,7 @@ export function ProductDetailPage() {
   const item = EXTRA_PRODUCT_DETAILS[slug] ?? EXTRA_PRODUCT_DETAILS["telephonie-cloud"];
 
   useEffect(() => {
-    document.title = `${item.badge} | Tooani`;
+    document.title = `${item.badge} | Noormarket`;
     window.scrollTo(0, 0);
   }, [item.badge]);
 
@@ -206,7 +206,7 @@ export function ContactPage() {
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    document.title = "Contact | Tooani";
+    document.title = "Contact | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -320,7 +320,7 @@ export function GenericInfoPage({
   cards: { title: string; text: string; icon?: typeof BookOpen }[];
 }) {
   useEffect(() => {
-    document.title = `${title} | Tooani`;
+    document.title = `${title} | Noormarket`;
     window.scrollTo(0, 0);
   }, [title]);
 
@@ -363,7 +363,7 @@ export function AboutPage() {
     <GenericInfoPage
       badge="À propos"
       title="La communication intelligente pensée pour les PME africaines"
-      description="Basée à Abidjan, l'équipe Tooani réunit téléphonie cloud, WhatsApp Business, SMS, CRM et IA conversationnelle pour aider les entreprises d'Afrique de l'Ouest à accélérer leur croissance."
+      description="Basée à Abidjan, l'équipe Noormarket réunit téléphonie cloud, WhatsApp Business, SMS, CRM et IA conversationnelle pour aider les entreprises d'Afrique de l'Ouest à accélérer leur croissance."
       cards={[
         {
           icon: Users,
@@ -389,13 +389,13 @@ export function PartnersPage() {
   return (
     <GenericInfoPage
       badge="Partenaires"
-      title="Développez votre activité avec le programme partenaires Tooani"
+      title="Développez votre activité avec le programme partenaires Noormarket"
       description="Devenez partenaire commercial ou intégrateur technique et proposez la plateforme leader de téléphonie cloud et relation client en Afrique."
       cards={[
         {
           icon: Briefcase,
           title: "Partenaire Commercial",
-          text: "Recommandez Tooani à votre réseau d'entreprises et percevez des commissions récurrentes.",
+          text: "Recommandez Noormarket à votre réseau d'entreprises et percevez des commissions récurrentes.",
         },
         {
           icon: Award,
@@ -416,7 +416,7 @@ export function ResourcesPage({ section = "Ressources" }: { section?: string }) 
   return (
     <GenericInfoPage
       badge={section}
-      title={`${section} Tooani`}
+      title={`${section} Noormarket`}
       description="Guides pratiques, cas clients détaillés et documentation API pour tirer le maximum de votre communication multicanale."
       cards={[
         {
@@ -427,7 +427,7 @@ export function ResourcesPage({ section = "Ressources" }: { section?: string }) 
         {
           icon: Users,
           title: "Cas clients vérifiés",
-          text: "Découvrez comment Payme Finance et EasyTransfert centralisent leurs échanges clients avec Tooani.",
+          text: "Découvrez comment Payme Finance et EasyTransfert centralisent leurs échanges clients avec Noormarket.",
         },
         {
           icon: FileText,
@@ -478,8 +478,8 @@ export function LegalPage({ kind }: { kind: "cgu" | "privacy" }) {
       }
       description={
         isCgu
-          ? "Les présentes conditions régissent l'accès et l'utilisation des services cloud Tooani pour les entreprises."
-          : "Tooani s'engage à protéger vos données personnelles et les échanges de vos clients conformément aux réglementations applicables."
+          ? "Les présentes conditions régissent l'accès et l'utilisation des services cloud Noormarket pour les entreprises."
+          : "Noormarket s'engage à protéger vos données personnelles et les échanges de vos clients conformément aux réglementations applicables."
       }
       cards={[
         {

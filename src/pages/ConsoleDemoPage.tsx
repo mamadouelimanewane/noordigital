@@ -47,7 +47,7 @@ export function ConsoleDemoPage() {
   const [transactions, setTransactions] = useState<MobileMoneyTx[]>(INITIAL_MM_TXS);
 
   useEffect(() => {
-    document.title = "Console Omnicanale & IA | Tooani";
+    document.title = "Console Omnicanale & IA | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -55,7 +55,7 @@ export function ConsoleDemoPage() {
     ev.preventDefault();
     setLoggedIn(true);
     notify({
-      title: "Connecté à la console omnicanale Tooani",
+      title: "Connecté à la console omnicanale Noormarket",
       description: "Fil unique, Power Dialer, IA 3 temps, USSD, Mobile Money & MCP actifs.",
     });
   };
@@ -166,9 +166,9 @@ export function ConsoleDemoPage() {
         </Link>
 
         <Panel className="w-full max-w-md p-6 shadow-large sm:p-8">
-          <img src="/images/tooani-logo.png" alt="Tooani" className="mx-auto mb-6 h-8" />
+          <img src="/images/noormarket-logo.svg" alt="Noormarket" className="mx-auto mb-6 h-8" />
           <h1 className="text-center text-2xl font-black text-foreground">
-            Connexion à Tooani Pro
+            Connexion à Noormarket Pro
           </h1>
           <p className="mt-2 text-center text-sm text-muted-foreground">
             Accédez à votre centre de contact omnicanal (Appels, WhatsApp, TikTok, IA, USSD &
@@ -228,7 +228,7 @@ export function ConsoleDemoPage() {
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <Link to="/">
-              <img src="/images/tooani-logo-white.png" alt="Tooani" className="h-7" />
+              <img src="/images/noormarket-logo-white.svg" alt="Noormarket" className="h-7" />
             </Link>
             <span className="rounded-full bg-brand-bright px-3 py-0.5 text-xs font-bold text-primary">
               Workspace Omnicanal & IA — Démo complète

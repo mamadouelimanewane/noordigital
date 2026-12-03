@@ -66,7 +66,7 @@ const TRIAL_STEPS = [
   {
     day: "Jour 1",
     title: "Démo et configuration",
-    text: "Un expert vous montre Tooani et configure vos canaux avec vous.",
+    text: "Un expert vous montre Noormarket et configure vos canaux avec vous.",
   },
   {
     day: "Jours 2 à 6",
@@ -156,7 +156,7 @@ export function DemoGratuitePage() {
   );
 
   useEffect(() => {
-    document.title = "Essai gratuit 7 jours + démo offerte | Tooani";
+    document.title = "Essai gratuit 7 jours + démo offerte | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -217,7 +217,7 @@ export function DemoGratuitePage() {
               Essai gratuit 7 jours
             </Pill>
             <h1 className="mb-5 text-4xl font-bold leading-tight text-foreground md:text-5xl">
-              Testez Tooani gratuitement <span className="text-primary">pendant 7 jours</span>
+              Testez Noormarket gratuitement <span className="text-primary">pendant 7 jours</span>
             </h1>
             <p className="mb-6 text-lg text-muted-foreground">
               Appels, WhatsApp, SMS, email et réseaux sociaux réunis dans une seule plateforme. Une
@@ -260,8 +260,8 @@ export function DemoGratuitePage() {
             </div>
             <Panel className="overflow-hidden p-2 shadow-xl">
               <img
-                src="/images/tooani-multicanal-overview.png"
-                alt="Tous les canaux centralisés dans Tooani : appels, WhatsApp, SMS, email, Instagram, chat web"
+                src="/images/noormarket-multicanal-overview.png"
+                alt="Tous les canaux centralisés dans Noormarket : appels, WhatsApp, SMS, email, Instagram, chat web"
                 className="h-auto w-full rounded-md"
               />
             </Panel>
@@ -294,7 +294,7 @@ export function DemoGratuitePage() {
                 <div className="aspect-[4/3] bg-muted">
                   <img
                     src={card.img}
-                    alt={`Tooani ${card.title}`}
+                    alt={`Noormarket ${card.title}`}
                     loading="lazy"
                     className="h-full w-full object-cover object-top"
                   />

@@ -70,7 +70,7 @@ const SHOWCASE_TABS = [
     headlineLead: "Des appels plus intelligents",
     headlineAccent: "pour plus d’opportunités",
     description:
-      "Passez, recevez et gérez vos appels professionnels depuis une seule interface. Tooani centralise vos échanges et simplifie le suivi de chaque opportunité.",
+      "Passez, recevez et gérez vos appels professionnels depuis une seule interface. Noormarket centralise vos échanges et simplifie le suivi de chaque opportunité.",
     panelLead: "Des appels plus intelligents pour",
     panelAccent: "plus d’opportunités",
     panelDescription:
@@ -85,7 +85,7 @@ const SHOWCASE_TABS = [
     reassuranceTitle: "Une téléphonie conçue pour les entreprises africaines",
     reassuranceText: "Fiable, simple à utiliser et adaptée à vos réalités.",
     image: "/images/visuel-appels.png",
-    imageAlt: "Journal d’appels et appel en cours dans Tooani",
+    imageAlt: "Journal d’appels et appel en cours dans Noormarket",
   },
   {
     id: "whatsapp",
@@ -111,9 +111,9 @@ const SHOWCASE_TABS = [
     ],
     highlight: "Plus que des messages, des opportunités !",
     reassuranceTitle: "Un canal incontournable en Afrique",
-    reassuranceText: "Avec Tooani, transformez chaque conversation en opportunité.",
+    reassuranceText: "Avec Noormarket, transformez chaque conversation en opportunité.",
     image: "/images/visuel-whatsapp.png",
-    imageAlt: "Conversations WhatsApp Business centralisées dans Tooani",
+    imageAlt: "Conversations WhatsApp Business centralisées dans Noormarket",
   },
   {
     id: "sms",
@@ -141,7 +141,7 @@ const SHOWCASE_TABS = [
     reassuranceTitle: "Une solution SMS fiable en Afrique",
     reassuranceText: "Des campagnes rapides à préparer et simples à suivre.",
     image: "/images/visuel-sms.png",
-    imageAlt: "Campagnes SMS et aperçu mobile dans Tooani",
+    imageAlt: "Campagnes SMS et aperçu mobile dans Noormarket",
   },
   {
     id: "crm",
@@ -169,7 +169,7 @@ const SHOWCASE_TABS = [
     reassuranceTitle: "Une solution CRM pensée pour l’Afrique",
     reassuranceText: "Simple, flexible et adaptée aux besoins des PME africaines.",
     image: "/images/visuel-crm.png",
-    imageAlt: "Contacts et opportunités dans le CRM Tooani",
+    imageAlt: "Contacts et opportunités dans le CRM Noormarket",
   },
   {
     id: "agents-ia",
@@ -195,9 +195,9 @@ const SHOWCASE_TABS = [
     ],
     highlight: "Plus qu’un assistant, un véritable commercial !",
     reassuranceTitle: "Des agents IA adaptés à vos métiers",
-    reassuranceText: "Tooani vous propose des agents IA personnalisés selon vos besoins.",
+    reassuranceText: "Noormarket vous propose des agents IA personnalisés selon vos besoins.",
     image: "/images/visuel-agents-ia.png",
-    imageAlt: "Agent IA vocal Tooani et automatisation multicanale",
+    imageAlt: "Agent IA vocal Noormarket et automatisation multicanale",
   },
 ];
 
@@ -234,7 +234,7 @@ const INDUSTRY_CARDS = [
     image: "/images/home-retail.jpg",
     icon: Puzzle,
     title: "Intégrations",
-    text: "Connectez Tooani à vos outils (CRM, Helpdesk, etc.)",
+    text: "Connectez Noormarket à vos outils (CRM, Helpdesk, etc.)",
     href: "/produits/crm",
   },
 ];
@@ -244,10 +244,10 @@ const CASE_STUDIES = [
     company: "Payme Finance",
     logo: "/images/payme.png",
     image: "/images/home-payme-case.jpg",
-    title: "Comment Payme Finance centralise ses échanges avec Tooani ?",
+    title: "Comment Payme Finance centralise ses échanges avec Noormarket ?",
     text: "Payme Finance réunit ses appels et ses échanges WhatsApp dans son processus commercial pour suivre les prospects et leurs demandes.",
     quote:
-      "Tooani nous a permis de mieux gérer nos prospects et d'offrir une expérience client plus rapide et plus fluide.",
+      "Noormarket nous a permis de mieux gérer nos prospects et d'offrir une expérience client plus rapide et plus fluide.",
     metrics: [
       { icon: TrendingUp, label: "Centralisé", sub: "appels et WhatsApp" },
       { icon: UsersRound, label: "Partagé", sub: "historique des échanges" },
@@ -258,8 +258,8 @@ const CASE_STUDIES = [
     company: "EasyTransfert",
     logo: "/images/easy-transfert.png",
     image: "/images/home-easytransfer-case.jpg",
-    title: "Comment EasyTransfert fluidifie ses échanges avec Tooani ?",
-    text: "EasyTransfert réunit ses notifications, ses confirmations et ses échanges clients dans Tooani pour accompagner chaque transfert plus efficacement.",
+    title: "Comment EasyTransfert fluidifie ses échanges avec Noormarket ?",
+    text: "EasyTransfert réunit ses notifications, ses confirmations et ses échanges clients dans Noormarket pour accompagner chaque transfert plus efficacement.",
     quote:
       "Une communication centralisée aide nos équipes à suivre les demandes et à informer les clients plus rapidement.",
     metrics: [
@@ -277,7 +277,7 @@ export function HomePage() {
   const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "CRM Cloud + Centre de Contact Virtuel pour PME Afrique | Tooani";
+    document.title = "CRM Cloud + Centre de Contact Virtuel pour PME Afrique | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -352,8 +352,8 @@ export function HomePage() {
 
               <div className="relative min-w-0 self-end lg:-mr-10 xl:-mr-12">
                 <img
-                  src="/images/tooani-home-hero-transparent.png"
-                  alt="Une entrepreneure utilisant Tooani avec les canaux d’appel, WhatsApp, SMS, email et agent IA"
+                  src="/images/noormarket-home-hero-transparent.png"
+                  alt="Une entrepreneure utilisant Noormarket avec les canaux d’appel, WhatsApp, SMS, email et agent IA"
                   className="h-auto w-full object-contain object-bottom"
                   width={1136}
                   height={758}
@@ -365,7 +365,7 @@ export function HomePage() {
           {/* Trust Logos */}
           <div className="border-b border-border bg-popover">
             <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-10 xl:px-12">
-              <aside aria-label="Entreprises qui font confiance à Tooani">
+              <aside aria-label="Entreprises qui font confiance à Noormarket">
                 <p className="mb-4 text-sm font-semibold text-muted-foreground">
                   Ils nous font confiance
                 </p>
@@ -424,7 +424,7 @@ export function HomePage() {
                   <span className="text-brand-bright">Vos équipes aussi.</span>
                 </h2>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  Appels, WhatsApp, SMS, emails… Centralisez toutes vos conversations dans Tooani et
+                  Appels, WhatsApp, SMS, emails… Centralisez toutes vos conversations dans Noormarket et
                   offrez une expérience client fluide, rapide et professionnelle.
                 </p>
                 <div className="mt-9 space-y-6">
@@ -472,8 +472,8 @@ export function HomePage() {
 
               <div className="flex min-w-0 items-center justify-center min-[900px]:h-full">
                 <img
-                  src="/images/tooani-multicanal-overview.png"
-                  alt="Les appels, WhatsApp, SMS, emails, Instagram et le chat web centralisés dans Tooani"
+                  src="/images/noormarket-multicanal-overview.png"
+                  alt="Les appels, WhatsApp, SMS, emails, Instagram et le chat web centralisés dans Noormarket"
                   className="h-auto w-[96%] object-contain sm:w-[94%] min-[900px]:w-[98%] xl:w-full"
                   loading="lazy"
                 />
@@ -490,7 +490,7 @@ export function HomePage() {
                     Moins d’outils. Plus de résultats.
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Avec Tooani, vous connectez vos canaux, vos équipes et vos clients pour aller
+                    Avec Noormarket, vous connectez vos canaux, vos équipes et vos clients pour aller
                     plus loin.
                   </p>
                 </div>
@@ -532,7 +532,7 @@ export function HomePage() {
             <div
               className="-mx-5 mt-9 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
               role="tablist"
-              aria-label="Produits Tooani"
+              aria-label="Produits Noormarket"
             >
               <div className="grid min-w-[760px] grid-cols-5 gap-3">
                 {SHOWCASE_TABS.map((tab, idx) => {
@@ -650,7 +650,7 @@ export function HomePage() {
                 Des solutions concrètes pour chaque métier
               </h2>
               <p className="mt-4 text-base text-muted-foreground">
-                Que vous soyez une PME, une grande entreprise ou un centre de contact, Tooani
+                Que vous soyez une PME, une grande entreprise ou un centre de contact, Noormarket
                 s'adapte à vos objectifs et à votre secteur d'activité.
               </p>
             </div>
@@ -872,7 +872,7 @@ export function HomePage() {
                   Prêt à passer au niveau supérieur ?
                 </p>
                 <h2 className="mt-2 text-3xl font-black sm:text-4xl">
-                  Essayez Tooani gratuitement
+                  Essayez Noormarket gratuitement
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm text-primary-foreground/70 sm:text-base">
                   Créez votre compte en quelques minutes et découvrez la puissance de la

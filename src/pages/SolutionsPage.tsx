@@ -21,7 +21,7 @@ const SOLUTIONS = [
     icon: Phone,
     title: "Téléphonie cloud",
     image: "/images/visuel-appels.png",
-    imageAlt: "Tableau de bord des appels Tooani",
+    imageAlt: "Tableau de bord des appels Noormarket",
     description: "Des numéros locaux et internationaux avec une qualité d'appel exceptionnelle.",
     points: [
       "Numéros locaux en Côte d'Ivoire",
@@ -35,7 +35,7 @@ const SOLUTIONS = [
     icon: MessageCircle,
     title: "WhatsApp Business API",
     image: "/images/visuel-whatsapp.png",
-    imageAlt: "Conversations WhatsApp dans Tooani",
+    imageAlt: "Conversations WhatsApp dans Noormarket",
     description: "Communiquez avec vos clients à grande échelle sur leur canal préféré.",
     points: [
       "Messages en masse et ciblés",
@@ -49,7 +49,7 @@ const SOLUTIONS = [
     icon: MessageSquare,
     title: "SMS professionnel",
     image: "/images/visuel-sms.png",
-    imageAlt: "Campagne SMS dans Tooani",
+    imageAlt: "Campagne SMS dans Noormarket",
     description: "Lancez des campagnes SMS, OTP et notifications transactionnelles.",
     points: [
       "Campagnes marketing",
@@ -63,7 +63,7 @@ const SOLUTIONS = [
     icon: Mail,
     title: "Emails",
     image: "/images/visuel-emails.png",
-    imageAlt: "Campagne d'emails dans Tooani",
+    imageAlt: "Campagne d'emails dans Noormarket",
     description: "Envoyez des emails professionnels depuis la plateforme.",
     points: [
       "Campagnes d'emailing",
@@ -77,7 +77,7 @@ const SOLUTIONS = [
     icon: Bot,
     title: "Agents IA",
     image: "/images/visuel-agents-ia.png",
-    imageAlt: "Agent vocal IA Tooani en conversation",
+    imageAlt: "Agent vocal IA Noormarket en conversation",
     description: "Des agents vocaux et chat IA qui répondent, qualifiez et convertissent.",
     points: [
       "Disponibles 24h/24 et 7j/7",
@@ -91,7 +91,7 @@ const SOLUTIONS = [
     icon: Users,
     title: "CRM & Centre d'appels",
     image: "/images/visuel-crm.png",
-    imageAlt: "Contacts CRM dans Tooani",
+    imageAlt: "Contacts CRM dans Noormarket",
     description: "Centralisez vos contacts, suivez vos opportunités et pilotez vos équipes.",
     points: [
       "Gestion des contacts et opportunités",
@@ -144,7 +144,7 @@ const INTEGRATIONS = [
 
 export function SolutionsPage() {
   useEffect(() => {
-    document.title = "Solutions - Une plateforme complète pour votre communication client | Tooani";
+    document.title = "Solutions - Une plateforme complète pour votre communication client | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -186,8 +186,8 @@ export function SolutionsPage() {
 
           <div className="relative">
             <img
-              src="/images/tooani-multicanal-overview.png"
-              alt="Aperçu de la plateforme Tooani sur ordinateur et mobile"
+              src="/images/noormarket-multicanal-overview.png"
+              alt="Aperçu de la plateforme Noormarket sur ordinateur et mobile"
               className="h-auto w-full object-contain"
             />
           </div>
@@ -264,7 +264,7 @@ export function SolutionsPage() {
               </h2>
             </div>
             <p className="max-w-sm text-muted-foreground">
-              Que vous soyez une PME, une startup ou une grande entreprise, Tooani s'adapte à vos
+              Que vous soyez une PME, une startup ou une grande entreprise, Noormarket s'adapte à vos
               besoins.
             </p>
           </div>
@@ -311,7 +311,7 @@ export function SolutionsPage() {
           <div className="relative overflow-hidden rounded-2xl">
             <img
               src="/images/home-contact-center.jpg"
-              alt="Entreprise ivoirienne utilisant Tooani"
+              alt="Entreprise ivoirienne utilisant Noormarket"
               className="h-64 w-full object-cover sm:h-72"
               loading="lazy"
             />
@@ -322,7 +322,7 @@ export function SolutionsPage() {
           <figure>
             <Quote className="mb-4 h-8 w-8 text-primary" />
             <blockquote className="text-xl font-semibold leading-relaxed sm:text-2xl">
-              Tooani nous a permis de mieux gérer nos appels et d'offrir une expérience client plus
+              Noormarket nous a permis de mieux gérer nos appels et d'offrir une expérience client plus
               rapide. Nos équipes sont plus efficaces et nos clients plus satisfaits.
             </blockquote>
             <figcaption className="mt-5 flex items-center gap-3">
@@ -351,7 +351,7 @@ export function SolutionsPage() {
               </h2>
             </div>
             <p className="max-w-sm text-muted-foreground">
-              Connectez Tooani à vos outils préférés pour un workflow encore plus puissant.
+              Connectez Noormarket à vos outils préférés pour un workflow encore plus puissant.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -380,7 +380,7 @@ export function SolutionsPage() {
               — Prêt à transformer votre communication ?
             </span>
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">
-              Découvrez tout le potentiel de Tooani
+              Découvrez tout le potentiel de Noormarket
             </h2>
             <p className="mx-auto mt-4 max-w-xl opacity-90">
               Une plateforme simple, puissante et adaptée aux entreprises africaines.

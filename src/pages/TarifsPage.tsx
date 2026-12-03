@@ -79,7 +79,7 @@ const PLANS = [
     features: [
       "Tout dans Business",
       "Analyse des appels",
-      "CRM Tooani",
+      "CRM Noormarket",
       "Campagne WhatsApp Business",
       "Campagnes d’appels vocaux",
       "Transcription des appels",
@@ -156,7 +156,7 @@ const TARIFS_FAQ = [
   {
     question: "Y a-t-il un engagement de durée ?",
     answer:
-      "Non. Tooani fonctionne en mensuel sans engagement. L’option annuelle vous fait économiser 17 %, avec une résiliation possible sans frais.",
+      "Non. Noormarket fonctionne en mensuel sans engagement. L’option annuelle vous fait économiser 17 %, avec une résiliation possible sans frais.",
   },
   {
     question: "Quels moyens de paiement acceptez-vous ?",
@@ -166,7 +166,7 @@ const TARIFS_FAQ = [
   {
     question: "Proposez-vous une période d’essai ?",
     answer:
-      "Oui. Vous pouvez essayer Tooani gratuitement pendant 7 jours avant de choisir votre offre.",
+      "Oui. Vous pouvez essayer Noormarket gratuitement pendant 7 jours avant de choisir votre offre.",
   },
 ];
 
@@ -175,7 +175,7 @@ export function TarifsPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    document.title = "Tarifs Téléphonie Cloud - Plans dès 10 500 FCFA/mois | Tooani";
+    document.title = "Tarifs Téléphonie Cloud - Plans dès 10 500 FCFA/mois | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -479,7 +479,7 @@ export function TarifsPage() {
               </div>
               <img
                 src="/images/home-support.jpg"
-                alt="Conseillère Tooani"
+                alt="Conseillère Noormarket"
                 className="absolute right-0 bottom-0 hidden h-[76%] w-auto rounded-tl-2xl object-cover object-top sm:block"
                 loading="lazy"
               />

@@ -22,7 +22,7 @@ export function IntegrationsPage() {
   const [items, setItems] = useState<IntegrationItem[]>(INTEGRATIONS_CATALOG);
 
   useEffect(() => {
-    document.title = "Catalogue +250 Intégrations (CRM, Shopify, Mobile Money, MCP) | Tooani";
+    document.title = "Catalogue +250 Intégrations (CRM, Shopify, Mobile Money, MCP) | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -53,7 +53,7 @@ export function IntegrationsPage() {
               +250 intégrations & connecteurs IA
             </Pill>
             <h1 className="text-4xl font-black text-foreground sm:text-5xl">
-              Connectez Tooani à <span className="text-primary">tous vos outils métiers</span>
+              Connectez Noormarket à <span className="text-primary">tous vos outils métiers</span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
               CRM, boutiques Shopify/WooCommerce, paiements Mobile Money (Wave, Orange Money, MTN),

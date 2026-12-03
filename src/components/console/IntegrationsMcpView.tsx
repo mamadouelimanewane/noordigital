@@ -42,7 +42,7 @@ export function IntegrationsMcpView({
         .map((t) => `${t.contact} (${t.shopifyOrder?.orderId} — ${t.shopifyOrder?.total})`)
         .join(", ")}. Relance WhatsApp + Wave prête.`;
     } else if (/pipeline|crm|total|chiffre/i.test(q)) {
-      answer = `Pipeline CRM synchronisé (HubSpot + Tooani) : 3 opportunités actives (Ivoire Distribution 240 000 FCFA/mois, Teranga Mode 95 000 FCFA, Payme Finance 450 000 FCFA/mois).`;
+      answer = `Pipeline CRM synchronisé (HubSpot + Noormarket) : 3 opportunités actives (Ivoire Distribution 240 000 FCFA/mois, Teranga Mode 95 000 FCFA, Payme Finance 450 000 FCFA/mois).`;
     } else {
       const qualified = threads.filter((t) => t.status === "Qualifié IA");
       answer = `${qualified.length} lead(s) qualifié(s) automatiquement par l'IA : ${qualified

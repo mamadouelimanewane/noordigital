@@ -67,14 +67,14 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       { title: "SDA (Standard automatique)", text: "Orientez vos appels intelligemment" },
       { title: "Enregistrement des appels", text: "Pour un meilleur suivi" },
       { title: "Statistiques en temps réel", text: "Suivez la performance de vos équipes" },
-      { title: "Intégrations CRM", text: "Connectez Tooani à vos outils" },
+      { title: "Intégrations CRM", text: "Connectez Noormarket à vos outils" },
     ],
     promo: {
       title: "Des appels professionnels sans frontières",
       description:
         "Communiquez facilement avec vos clients grâce à des numéros locaux, un standard intelligent et des fonctionnalités avancées.",
       image: "/images/visuel-appels.png",
-      imageAlt: "Interface Tooani pour les appels professionnels sur ordinateur et mobile",
+      imageAlt: "Interface Noormarket pour les appels professionnels sur ordinateur et mobile",
       cards: [
         { icon: Signal, lines: ["Qualité HD", ""] },
         { icon: Globe, lines: ["Disponible", "en Côte d'Ivoire"] },
@@ -103,7 +103,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       description:
         "Engagez vos clients sur WhatsApp avec une solution professionnelle, sécurisée et simple à intégrer.",
       image: "/images/visuel-whatsapp.png",
-      imageAlt: "Campagne et conversations WhatsApp gérées avec Tooani",
+      imageAlt: "Campagne et conversations WhatsApp gérées avec Noormarket",
       cards: [
         { icon: Shield, lines: ["Sécurisé", "et conforme"] },
         { icon: Globe, lines: ["Disponible", "dans plusieurs pays"] },
@@ -133,7 +133,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       description:
         "Informez, alertez, engagez vos clients avec des campagnes SMS rapides, fiables et accessibles partout en Afrique.",
       image: "/images/visuel-sms.png",
-      imageAlt: "Campagne SMS, messages et statistiques dans Tooani",
+      imageAlt: "Campagne SMS, messages et statistiques dans Noormarket",
       cards: [
         { icon: Shield, lines: ["Fiable", "et sécurisé"] },
         { icon: Globe, lines: ["Disponible", "dans toute l'Afrique"] },
@@ -163,7 +163,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       description:
         "Communiquez efficacement avec vos clients et prospects grâce à une solution email professionnelle, fiable et simple à utiliser.",
       image: "/images/visuel-emails.png",
-      imageAlt: "Tableau de bord des campagnes email Tooani",
+      imageAlt: "Tableau de bord des campagnes email Noormarket",
       cards: [
         { icon: Shield, lines: ["Sécurisé", "et conforme"] },
         { icon: Globe, lines: ["Disponible", "dans toute l'Afrique"] },
@@ -205,7 +205,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       description:
         "Un CRM simple et puissant pour gérer vos contacts, suivre vos opportunités et automatiser vos communications depuis une seule plateforme.",
       image: "/images/visuel-crm.png",
-      imageAlt: "Gestion des contacts dans le CRM Tooani",
+      imageAlt: "Gestion des contacts dans le CRM Noormarket",
       cards: [
         { icon: Users, lines: ["Contacts", "centralisés"] },
         { icon: Zap, lines: ["Pipeline", "commercial"] },
@@ -249,7 +249,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       description:
         "Automatisez vos conversations, qualifiez vos prospects et offrez une expérience client exceptionnelle grâce à l'IA.",
       image: "/images/visuel-agents-ia.png",
-      imageAlt: "Agent IA Tooani pour les appels et messages multicanaux",
+      imageAlt: "Agent IA Noormarket pour les appels et messages multicanaux",
       cards: [
         { icon: Zap, lines: ["Réponses", "instantanées"] },
         { icon: Clock, lines: ["Disponible", "à toute heure"] },
@@ -315,10 +315,10 @@ export function Header({ dark = false }: { dark?: boolean }) {
       onMouseLeave={scheduleClose}
     >
       <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-10 xl:px-12">
-        <Link to="/" className="flex min-w-0 items-center gap-4" aria-label="Tooani, accueil">
+        <Link to="/" className="flex min-w-0 items-center gap-4" aria-label="Noormarket, accueil">
           <img
-            src="/images/tooani-logo.png"
-            alt="Tooani"
+            src="/images/noormarket-logo.svg"
+            alt="Noormarket"
             className={`h-8 w-auto shrink-0 ${dark ? "brightness-0 invert" : ""}`}
           />
           <span
@@ -692,7 +692,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2">
-            <img src="/images/tooani-logo-white.png" alt="Tooani" className="mb-4 h-8" />
+            <img src="/images/noormarket-logo-white.svg" alt="Noormarket" className="mb-4 h-8" />
             <p className="mb-6 max-w-xs text-sm leading-relaxed text-primary-foreground/70">
               La solution de téléphonie cloud #1 pour les PME africaines. Abordable, fiable,
               locale.
@@ -736,7 +736,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/15 pt-6 sm:flex-row">
-          <p className="text-xs text-primary-foreground/50">© 2025 Tooani. Tous droits réservés.</p>
+          <p className="text-xs text-primary-foreground/50">© 2025 Noormarket. Tous droits réservés.</p>
           <div className="flex gap-6 text-xs text-primary-foreground/50">
             <Link to="/cgu" className="transition-colors hover:text-primary-foreground">
               Conditions (CGU)
