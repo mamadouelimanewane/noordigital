@@ -1,3 +1,4 @@
+import { WorkspacePage } from "@/pages/WorkspacePage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -41,7 +42,8 @@ export default function App() {
           <Route path="/ressources/cas-clients" element={<ResourcesPage section="Cas clients" />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/a-propos" element={<AboutPage />} />
-          <Route path="/connexion" element={<ConsoleDemoPage />} />
+          <Route path="/connexion" element={<WorkspacePage />} />
+          <Route path="/espace" element={<WorkspacePage />} />
           <Route path="/console" element={<ConsoleDemoPage />} />
           <Route path="/cgu" element={<LegalPage kind="cgu" />} />
           <Route path="/confidentialite" element={<LegalPage kind="privacy" />} />
