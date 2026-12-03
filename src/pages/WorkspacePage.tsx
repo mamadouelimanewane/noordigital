@@ -1,3 +1,4 @@
+import { WorkspaceOrders } from "@/components/orders/WorkspaceOrders";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { Link } from "react-router-dom";
@@ -20,8 +21,10 @@ function Account({ client }: { client: SupabaseClient }) {
   const [loaded, setLoaded] = useState<{ userId: string; rows: Membership[] } | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [revision, setRevision] = useState(0);
+  const [workspaceId, setWorkspaceId] = useState("");
   const userId = session?.user.id;
   const memberships = loaded?.userId === userId ? loaded?.rows ?? null : null;
+  const activeWorkspace = memberships?.find(({ workspaces }) => workspaces?.id === workspaceId)?.workspaces;
 
   useEffect(() => {
     const { data: { subscription } } = client.auth.onAuthStateChange((_event, next) =>
@@ -122,11 +125,21 @@ function Account({ client }: { client: SupabaseClient }) {
               {memberships.map(({ role, workspaces }) => workspaces && (
                 <li key={workspaces.id} className="flex flex-wrap justify-between gap-2 rounded-md border p-3">
                   <span className="break-all font-semibold">{workspaces.name}</span>
-                  <span className="text-sm text-muted-foreground">{roleLabels[role]}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm text-muted-foreground">{roleLabels[role]}</span>
+                    <Button type="button" size="sm" variant="outline"
+                      aria-pressed={activeWorkspace?.id === workspaces.id}
+                      onClick={() => setWorkspaceId(workspaces.id)}>
+                      Voir les commandes
+                    </Button>
+                  </div>
                 </li>
               ))}
             </ul>
           ) : <p className="text-muted-foreground">Vous n’avez encore aucun espace.</p>}
+          {activeWorkspace && userId && (
+            <WorkspaceOrders key={userId + activeWorkspace.id} client={client} workspaceId={activeWorkspace.id} />
+          )}
           <form onSubmit={createWorkspace} className="space-y-3">
             <FieldLabel htmlFor="workspace-name">Nom de l’entreprise</FieldLabel>
             <TextField id="workspace-name" minLength={2} maxLength={80} required
