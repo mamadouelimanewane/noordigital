@@ -22,6 +22,7 @@ import {
   TextField,
 } from "@/components/ui/FormControls";
 import { useNotify } from "@/components/ui/ToastProvider";
+import { InteractiveDemoWidget } from "@/components/InteractiveDemoWidget";
 import { Footer, Header } from "@/components/SiteChrome";
 
 const CHANNEL_PILLS = [
@@ -265,6 +266,13 @@ export function DemoGratuitePage() {
               />
             </Panel>
           </div>
+        </div>
+      </section>
+
+      {/* Interactive Guided Demo Sandbox (no signup required) */}
+      <section className="pb-8">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <InteractiveDemoWidget />
         </div>
       </section>
 

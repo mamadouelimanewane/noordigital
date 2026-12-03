@@ -5,6 +5,7 @@ import { DemoGratuitePage } from "@/pages/DemoGratuitePage";
 import { HomePage } from "@/pages/HomePage";
 import { TarifsPage } from "@/pages/TarifsPage";
 import { SolutionsPage } from "@/pages/SolutionsPage";
+import { IntegrationsPage } from "@/pages/IntegrationsPage";
 import { ConsoleDemoPage } from "@/pages/ConsoleDemoPage";
 import {
   AboutPage,
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/tarifs-credits" element={<CreditsPricingPage />} />
           <Route path="/solutions" element={<SolutionsPage />} />
           <Route path="/solutions/*" element={<SolutionsPage />} />
+          <Route path="/integrations" element={<IntegrationsPage />} />
           <Route path="/produits/:slug" element={<ProductDetailPage />} />
           <Route path="/partenaires" element={<PartnersPage />} />
           <Route path="/partenaires/*" element={<PartnersPage />} />
@@ -40,6 +42,7 @@ export default function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/a-propos" element={<AboutPage />} />
           <Route path="/connexion" element={<ConsoleDemoPage />} />
+          <Route path="/console" element={<ConsoleDemoPage />} />
           <Route path="/cgu" element={<LegalPage kind="cgu" />} />
           <Route path="/confidentialite" element={<LegalPage kind="privacy" />} />
           <Route path="/politique-de-confidentialite" element={<LegalPage kind="privacy" />} />

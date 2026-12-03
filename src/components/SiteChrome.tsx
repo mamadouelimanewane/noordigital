@@ -261,6 +261,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
 
 const NAV_LINKS = [
   { label: "Solutions", href: "/solutions" },
+  { label: "Intégrations", href: "/integrations" },
   { label: "Tarifs", href: "/tarifs" },
   { label: "Ressources", href: "/ressources" },
   { label: "Partenaires", href: "/partenaires" },

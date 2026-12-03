@@ -1,108 +1,158 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   Bot,
-  CheckCircle2,
-  List,
-  Mail,
-  MessageCircle,
-  MessageSquare,
-  Phone,
-  PhoneIncoming,
-  Send,
+  Inbox,
+  PhoneCall,
+  Plug,
+  Smartphone,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Panel } from "@/components/ui/Surface";
 import { FieldLabel, TextField } from "@/components/ui/FormControls";
 import { useNotify } from "@/components/ui/ToastProvider";
+import {
+  ChannelType,
+  DialerLead,
+  INITIAL_DIALER_LEADS,
+  INITIAL_MM_TXS,
+  INITIAL_QUEUE_AGENTS,
+  INITIAL_THREADS,
+  INTEGRATIONS_CATALOG,
+  IntegrationItem,
+  MobileMoneyTx,
+  UnifiedThread,
+} from "@/data/workspaceSeed";
+import { UnifiedInboxView } from "@/components/console/UnifiedInboxView";
+import { PowerDialerView } from "@/components/console/PowerDialerView";
+import { HybridQueueView } from "@/components/console/HybridQueueView";
+import { AfricaHubView } from "@/components/console/AfricaHubView";
+import { IntegrationsMcpView } from "@/components/console/IntegrationsMcpView";
 
-const SAMPLE_THREADS = [
-  {
-    id: "1",
-    contact: "Kouamé Yao",
-    company: "Ivoire Distribution",
-    channel: "WhatsApp",
-    status: "Nouveau prospect",
-    time: "Il y a 2 min",
-    messages: [
-      {
-        from: "client",
-        text: "Bonjour, nous souhaitons activer 8 postes avec un numéro local à Abidjan.",
-      },
-      {
-        from: "agent",
-        text: "Bonjour Kouamé ! Votre numéro +225 est prêt en 24h avec essai gratuit de 7 jours.",
-      },
-    ],
-  },
-  {
-    id: "2",
-    contact: "Fatou Diallo",
-    company: "Teranga Logistics",
-    channel: "Appel HD",
-    status: "En cours",
-    time: "Il y a 11 min",
-    messages: [
-      {
-        from: "client",
-        text: "Appel entrant enregistré (03:42) — Demande d'intégration CRM HubSpot.",
-      },
-    ],
-  },
-  {
-    id: "3",
-    contact: "Aïcha Koné",
-    company: "Payme Finance",
-    channel: "SMS OTP",
-    status: "Qualifié IA",
-    time: "Il y a 28 min",
-    messages: [
-      {
-        from: "agent",
-        text: "Agent IA : Lead qualifié — 25 utilisateurs, besoin WhatsApp Business + API OTP.",
-      },
-    ],
-  },
-];
+type ConsoleTab = "inbox" | "dialer" | "queue" | "africa" | "mcp";
 
 export function ConsoleDemoPage() {
   const { notify } = useNotify();
-  const [loggedIn, setLoggedIn] = useState(false);
+  const location = useLocation();
+  const [loggedIn, setLoggedIn] = useState(location.pathname === "/console");
   const [email, setEmail] = useState("demo@tooani.com");
   const [password, setPassword] = useState("••••••••");
-  const [selectedId, setSelectedId] = useState("1");
-  const [reply, setReply] = useState("");
-  const [threads, setThreads] = useState(SAMPLE_THREADS);
+  const [activeTab, setActiveTab] = useState<ConsoleTab>("inbox");
+
+  const [threads, setThreads] = useState<UnifiedThread[]>(INITIAL_THREADS);
+  const [leads, setLeads] = useState<DialerLead[]>(INITIAL_DIALER_LEADS);
+  const [integrations, setIntegrations] = useState<IntegrationItem[]>(INTEGRATIONS_CATALOG);
+  const [transactions, setTransactions] = useState<MobileMoneyTx[]>(INITIAL_MM_TXS);
 
   useEffect(() => {
-    document.title = "Espace Client & Console Démo | Tooani";
+    document.title = "Console Omnicanale & IA | Tooani";
+    window.scrollTo(0, 0);
   }, []);
 
   const handleLogin = (ev: FormEvent) => {
     ev.preventDefault();
     setLoggedIn(true);
     notify({
-      title: "Connecté à l'espace démo Tooani",
-      description: "Explorez les appels, WhatsApp, SMS, CRM et Agents IA.",
+      title: "Connecté à la console omnicanale Tooani",
+      description: "Fil unique, Power Dialer, IA 3 temps, USSD, Mobile Money & MCP actifs.",
     });
   };
 
-  const activeThread = threads.find((t) => t.id === selectedId) ?? threads[0];
+  const handleAddMessage = (
+    threadId: string,
+    channel: ChannelType,
+    text: string,
+    sender: "agent" | "ia" | "system" = "agent",
+    meta?: string
+  ) => {
+    const now = new Date();
+    const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(
+      2,
+      "0"
+    )}`;
+    setThreads((prev) =>
+      prev.map((t) => {
+        if (t.id !== threadId) return t;
+        const channelsUsed = t.channelsUsed.includes(channel)
+          ? t.channelsUsed
+          : [...t.channelsUsed, channel];
+        return {
+          ...t,
+          channelsUsed,
+          lastActivity: "À l'instant",
+          messages: [
+            ...t.messages,
+            { id: `msg-${Date.now()}`, sender, channel, text, time, meta },
+          ],
+        };
+      })
+    );
+  };
 
-  const handleSend = (ev: FormEvent) => {
-    ev.preventDefault();
-    if (!reply.trim()) return;
+  const handleGenerateSummary = (threadId: string) => {
     setThreads((prev) =>
       prev.map((t) =>
-        t.id === activeThread.id
-          ? { ...t, messages: [...t.messages, { from: "agent", text: reply.trim() }] }
+        t.id === threadId
+          ? {
+              ...t,
+              status: "Qualifié IA",
+              aiAfterSummary: `Résumé IA (${t.messages.length} échanges) : Besoin confirmé pour ${t.company} (${t.dealValue}). Fiche HubSpot mise à jour et rappel programmé.`,
+            }
           : t
       )
     );
-    setReply("");
-    notify({ title: "Message envoyé via Tooani" });
+    notify({
+      title: "Résumé IA généré & CRM synchronisé",
+      description: "Le compte-rendu et le statut du prospect ont été mis à jour.",
+    });
+  };
+
+  const handleSendPaymentLink = (threadId: string, provider: "Wave" | "Orange Money") => {
+    const target = threads.find((t) => t.id === threadId);
+    if (!target) return;
+    const amount = target.shopifyOrder?.total ?? "17 000 FCFA";
+    handleAddMessage(
+      threadId,
+      "whatsapp",
+      `Lien de paiement ${provider} (${amount}) envoyé à ${target.contact}.`,
+      "agent",
+      `Paiement ${provider}`
+    );
+    setTransactions((prev) => [
+      {
+        id: `tx-${Date.now()}`,
+        type: "Paiement Mobile Money",
+        provider,
+        recipient: `${target.contact} (${target.phone})`,
+        amount,
+        status: "Confirmé",
+        time: "À l'instant",
+      },
+      ...prev,
+    ]);
+    notify({
+      title: `Lien ${provider} envoyé & enregistré`,
+      description: `${amount} pour ${target.contact}`,
+    });
+  };
+
+  const handleTriggerAbandonedCart = () => {
+    const abandoned = threads.filter((t) => t.shopifyOrder?.status === "Panier abandonné");
+    abandoned.forEach((t) => {
+      handleAddMessage(
+        t.id,
+        "whatsapp",
+        `Relance automatique Shopify/WooCommerce : Finalisez votre commande ${t.shopifyOrder?.orderId} (${t.shopifyOrder?.total}) via Wave en 1 clic.`,
+        "ia",
+        "Trigger Panier Abandonné"
+      );
+    });
+    notify({
+      title: "Relances paniers abandonnés envoyées",
+      description: `${abandoned.length} client(s) contacté(s) sur WhatsApp avec lien Mobile Money.`,
+    });
   };
 
   if (!loggedIn) {
@@ -115,13 +165,14 @@ export function ConsoleDemoPage() {
           <ArrowLeft className="h-4 w-4" /> Retour à la démo gratuite
         </Link>
 
-        <Panel className="w-full max-w-md p-6 sm:p-8 shadow-large">
+        <Panel className="w-full max-w-md p-6 shadow-large sm:p-8">
           <img src="/images/tooani-logo.png" alt="Tooani" className="mx-auto mb-6 h-8" />
           <h1 className="text-center text-2xl font-black text-foreground">
             Connexion à Tooani Pro
           </h1>
           <p className="mt-2 text-center text-sm text-muted-foreground">
-            Accédez à votre centre de contact cloud ou testez la console interactive.
+            Accédez à votre centre de contact omnicanal (Appels, WhatsApp, TikTok, IA, USSD &
+            Mobile Money).
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -146,9 +197,19 @@ export function ConsoleDemoPage() {
               />
             </div>
             <Button type="submit" size="lg" className="w-full font-bold">
-              Se connecter (Mode Démo)
+              Se connecter à la console
             </Button>
           </form>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            className="mt-3 w-full font-bold"
+            onClick={() => setLoggedIn(true)}
+          >
+            <Sparkles className="h-4 w-4 text-primary" /> Entrer sans compte (Mode Démo)
+          </Button>
 
           <div className="mt-6 border-t border-border pt-4 text-center text-xs text-muted-foreground">
             Pas encore de compte ?{" "}
@@ -163,142 +224,132 @@ export function ConsoleDemoPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-primary px-6 py-4 text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
+      <header className="border-b border-border bg-primary px-4 py-3.5 text-primary-foreground sm:px-6">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
-            <img src="/images/tooani-logo-white.png" alt="Tooani" className="h-7" />
+            <Link to="/">
+              <img src="/images/tooani-logo-white.png" alt="Tooani" className="h-7" />
+            </Link>
             <span className="rounded-full bg-brand-bright px-3 py-0.5 text-xs font-bold text-primary">
-              Sandbox Interactive — Essai 7 jours
+              Workspace Omnicanal & IA — Démo complète
             </span>
           </div>
-          <div className="flex items-center gap-3">
+
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               asChild
               variant="outline"
               size="sm"
               className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
             >
-              <Link to="/demo-gratuite">Retour au site</Link>
+              <Link to="/integrations">+250 Intégrations</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
+            >
+              <Link to="/demo-gratuite">Retour à la démo</Link>
             </Button>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[240px_320px_1fr]">
-        <Panel className="p-4">
-          <p className="mb-3 text-xs font-black uppercase text-muted-foreground">Canaux actifs</p>
-          <div className="space-y-1.5 text-sm font-semibold">
-            {[
-              { icon: Phone, label: "Appels (+225 07 78...)" },
-              { icon: MessageCircle, label: "WhatsApp Business" },
-              { icon: MessageSquare, label: "SMS & OTP" },
-              { icon: Mail, label: "Emails" },
-              { icon: List, label: "CRM Pipeline" },
-              { icon: Bot, label: "Agent IA 24/7" },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="flex items-center gap-2.5 rounded-lg bg-secondary/50 px-3 py-2.5 text-foreground"
-                >
-                  <Icon className="h-4 w-4 text-primary" />
-                  <span>{item.label}</span>
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-6 rounded-xl bg-home-mint p-3 text-xs">
-            <p className="flex items-center gap-1.5 font-bold text-primary">
-              <Sparkles className="h-4 w-4" /> Agent IA actif
-            </p>
-            <p className="mt-1 text-muted-foreground">
-              Qualification automatique activée sur les appels et WhatsApp.
-            </p>
-          </div>
-        </Panel>
-
-        <Panel className="p-4">
-          <p className="mb-3 text-xs font-black uppercase text-muted-foreground">
-            Conversations récentes
-          </p>
-          <div className="space-y-2">
-            {threads.map((t) => (
+      <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-6">
+        {/* Top Module Tabs */}
+        <div className="mb-6 flex flex-wrap gap-2">
+          {[
+            {
+              id: "inbox" as const,
+              icon: Inbox,
+              label: "Fil Unifié & Copilote IA",
+            },
+            {
+              id: "dialer" as const,
+              icon: PhoneCall,
+              label: "Power Dialer & Appels manqués",
+            },
+            {
+              id: "queue" as const,
+              icon: Bot,
+              label: "File Hybride Humain + IA",
+            },
+            {
+              id: "africa" as const,
+              icon: Smartphone,
+              label: "USSD *380#, Wave & Airtime",
+            },
+            {
+              id: "mcp" as const,
+              icon: Plug,
+              label: "Connecteur MCP & E-commerce",
+            },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
               <button
-                key={t.id}
+                key={tab.id}
                 type="button"
-                onClick={() => setSelectedId(t.id)}
-                className={`w-full cursor-pointer rounded-xl border p-3 text-left transition ${
-                  t.id === activeThread.id
-                    ? "border-primary bg-primary/5"
-                    : "border-border bg-card hover:bg-secondary/40"
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+                  active
+                    ? "border-primary bg-primary text-primary-foreground shadow-soft"
+                    : "border-border bg-card text-foreground hover:bg-secondary/60"
                 }`}
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-primary">{t.channel}</span>
-                  <span className="text-muted-foreground">{t.time}</span>
-                </div>
-                <p className="mt-1 font-bold text-foreground">{t.contact}</p>
-                <p className="text-xs text-muted-foreground">{t.company}</p>
+                <Icon className="h-4 w-4" />
+                {tab.label}
               </button>
-            ))}
-          </div>
-        </Panel>
+            );
+          })}
+        </div>
 
-        <Panel className="flex min-h-[460px] flex-col p-5">
-          <div className="flex items-center justify-between border-b border-border pb-4">
-            <div>
-              <h2 className="text-lg font-black text-foreground">{activeThread.contact}</h2>
-              <p className="text-xs text-muted-foreground">
-                {activeThread.company} • {activeThread.channel}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-home-mint px-3 py-1 text-xs font-bold text-primary">
-                <CheckCircle2 className="h-3.5 w-3.5" /> {activeThread.status}
-              </span>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() =>
-                  notify({
-                    title: `Appel sortant vers ${activeThread.contact}`,
-                    description: "Ligne locale Abidjan +225 prête (qualité HD).",
-                  })
-                }
-              >
-                <PhoneIncoming className="h-4 w-4" /> Appeler
-              </Button>
-            </div>
-          </div>
+        {activeTab === "inbox" && (
+          <UnifiedInboxView
+            threads={threads}
+            onAddMessage={handleAddMessage}
+            onGenerateSummary={handleGenerateSummary}
+            onSendPaymentLink={handleSendPaymentLink}
+          />
+        )}
 
-          <div className="my-4 flex-1 space-y-3 overflow-y-auto">
-            {activeThread.messages.map((m, idx) => (
-              <div
-                key={idx}
-                className={`max-w-[80%] rounded-xl px-4 py-3 text-sm ${
-                  m.from === "agent"
-                    ? "ml-auto bg-primary text-primary-foreground"
-                    : "bg-secondary text-foreground"
-                }`}
-              >
-                {m.text}
-              </div>
-            ))}
-          </div>
+        {activeTab === "dialer" && (
+          <PowerDialerView
+            leads={leads}
+            onUpdateLeadStatus={(id, status) =>
+              setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)))
+            }
+          />
+        )}
 
-          <form onSubmit={handleSend} className="flex gap-2 border-t border-border pt-4">
-            <TextField
-              value={reply}
-              onChange={(e) => setReply(e.target.value)}
-              placeholder={`Répondre à ${activeThread.contact} via ${activeThread.channel}...`}
-            />
-            <Button type="submit">
-              <Send className="h-4 w-4" /> Envoyer
-            </Button>
-          </form>
-        </Panel>
+        {activeTab === "queue" && <HybridQueueView agents={INITIAL_QUEUE_AGENTS} />}
+
+        {activeTab === "africa" && (
+          <AfricaHubView
+            transactions={transactions}
+            onAddTransaction={(tx) =>
+              setTransactions((prev) => [
+                { ...tx, id: `tx-${Date.now()}`, time: "À l'instant" },
+                ...prev,
+              ])
+            }
+          />
+        )}
+
+        {activeTab === "mcp" && (
+          <IntegrationsMcpView
+            integrations={integrations}
+            threads={threads}
+            onToggleIntegration={(id) =>
+              setIntegrations((prev) =>
+                prev.map((it) => (it.id === id ? { ...it, connected: !it.connected } : it))
+              )
+            }
+            onTriggerAbandonedCart={handleTriggerAbandonedCart}
+          />
+        )}
       </div>
     </div>
   );

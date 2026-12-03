@@ -132,12 +132,14 @@ const SECTORS = [
 
 const INTEGRATIONS = [
   "HubSpot",
+  "Salesforce",
   "Zoho",
-  "Pipedrive",
-  "Google Workspace",
+  "Shopify",
+  "WooCommerce",
+  "Wave",
+  "Orange Money",
+  "Claude MCP",
   "Zapier",
-  "WordPress",
-  "Microsoft Teams",
 ];
 
 export function SolutionsPage() {
@@ -361,9 +363,12 @@ export function SolutionsPage() {
                 {tool}
               </span>
             ))}
-            <span className="rounded-xl border border-dashed border-border px-5 py-3 text-sm font-semibold text-muted-foreground">
-              Et plus encore…
-            </span>
+            <Link
+              to="/integrations"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-primary/40 px-5 py-3 text-sm font-bold text-primary hover:bg-primary/5"
+            >
+              Voir les +250 intégrations <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
