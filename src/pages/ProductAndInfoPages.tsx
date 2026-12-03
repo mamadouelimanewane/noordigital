@@ -1,3 +1,4 @@
+import { inquiryEmail, submitInquiry } from "@/lib/inquiries";
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -204,26 +205,29 @@ export function ContactPage() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
 
   useEffect(() => {
     document.title = "Contact | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
-  const onSubmit = (ev: FormEvent) => {
+  const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
     setSending(true);
-    window.setTimeout(() => {
-      setSending(false);
+    setDeliveryFailed(false);
+    try {
+      await submitInquiry("contact", { name, email, phone, message });
       setName("");
       setEmail("");
       setPhone("");
       setMessage("");
-      notify({
-        title: "Message envoyé !",
-        description: "Notre équipe vous répondra sous 24h.",
-      });
-    }, 450);
+      notify({ title: "Message transmis à notre équipe." });
+    } catch {
+      setDeliveryFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -296,6 +300,14 @@ export function ContactPage() {
                   required
                 />
               </div>
+              {deliveryFailed && (
+                <p role="alert" className="text-sm text-muted-foreground">
+                  Le message n’a pas été transmis.{" "}
+                  <a className="underline" href={inquiryEmail("Contact Noormarket", [
+                    `Nom : ${name}`, `E-mail : ${email}`, `Téléphone : ${phone}`, message,
+                  ])}>Ouvrir un e-mail prérempli</a>
+                </p>
+              )}
               <Button type="submit" size="lg" className="w-full" disabled={sending}>
                 {sending ? "Envoi..." : "Envoyer le message"}
               </Button>

@@ -1,5 +1,6 @@
+import { inquiryEmail, submitInquiry } from "@/lib/inquiries";
 import { FormEvent, useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -148,8 +149,8 @@ const INITIAL_FORM: DemoFormState = {
 
 export function DemoGratuitePage() {
   const { notify } = useNotify();
-  const [searchParams] = useSearchParams();
   const [submitting, setSubmitting] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
   const [form, setForm] = useState<DemoFormState>(INITIAL_FORM);
   const [lastSubmitted, setLastSubmitted] = useState<(DemoFormState & { createdAt: string }) | null>(
     null
@@ -167,24 +168,11 @@ export function DemoGratuitePage() {
   const handleSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
     setSubmitting(true);
+    setDeliveryFailed(false);
 
     try {
-      await new Promise((res) => window.setTimeout(res, 650));
-
-      const record = {
-        ...form,
-        utm: {
-          gad_source: searchParams.get("gad_source"),
-          gad_campaignid: searchParams.get("gad_campaignid"),
-          gclid: searchParams.get("gclid"),
-        },
-        createdAt: new Date().toISOString(),
-      };
-
-      const existingRaw = localStorage.getItem("tooani_demo_requests");
-      const existing = existingRaw ? JSON.parse(existingRaw) : [];
-      localStorage.setItem("tooani_demo_requests", JSON.stringify([record, ...existing]));
-
+      await submitInquiry("demo", form);
+      const record = { ...form, createdAt: new Date().toISOString() };
       setLastSubmitted(record);
       setForm(INITIAL_FORM);
       notify({
@@ -193,6 +181,7 @@ export function DemoGratuitePage() {
           "Notre équipe vous contactera sous 24h pour planifier votre démonstration personnalisée.",
       });
     } catch {
+      setDeliveryFailed(true);
       notify({
         title: "Erreur lors de l'envoi",
         description: "Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.",
@@ -345,6 +334,16 @@ export function DemoGratuitePage() {
                 </p>
               </div>
 
+              {deliveryFailed && (
+                <p role="alert" className="mb-4 text-sm text-muted-foreground">
+                  La demande n’a pas été transmise.{" "}
+                  <a className="underline" href={inquiryEmail("Demande de démonstration Noormarket", [
+                    `Nom : ${form.firstName} ${form.lastName}`, `E-mail : ${form.email}`,
+                    `Téléphone : ${form.phone}`, `Entreprise : ${form.company}`,
+                    `Effectif : ${form.employees}`, `Secteur : ${form.sector}`, `Besoins : ${form.needs}`,
+                  ])}>Ouvrir un e-mail prérempli</a>
+                </p>
+              )}
               {lastSubmitted && (
                 <div className="mb-6 rounded-xl border border-brand-bright/30 bg-home-mint p-4 text-sm">
                   <div className="flex items-start justify-between gap-3">

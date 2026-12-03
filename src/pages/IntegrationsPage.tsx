@@ -22,7 +22,7 @@ export function IntegrationsPage() {
   const [items, setItems] = useState<IntegrationItem[]>(INTEGRATIONS_CATALOG);
 
   useEffect(() => {
-    document.title = "Catalogue +250 Intégrations (CRM, Shopify, Mobile Money, MCP) | Noormarket";
+    document.title = "Catalogue des intégrations (CRM, Shopify, Mobile Money, MCP) | Noormarket";
     window.scrollTo(0, 0);
   }, []);
 
@@ -50,14 +50,14 @@ export function IntegrationsPage() {
           <div className="text-center">
             <Pill tone="secondary" className="mb-4">
               <Plug className="mr-2 h-4 w-4 text-primary" />
-              +250 intégrations & connecteurs IA
+              Catalogue des intégrations
             </Pill>
             <h1 className="text-4xl font-black text-foreground sm:text-5xl">
-              Connectez Noormarket à <span className="text-primary">tous vos outils métiers</span>
+              Explorez les <span className="text-primary">intégrations de démonstration</span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-              CRM, boutiques Shopify/WooCommerce, paiements Mobile Money (Wave, Orange Money, MTN),
-              passerelle USSD et serveurs MCP pour Claude & ChatGPT.
+              Exemples de scénarios avec un CRM, une boutique Shopify ou WooCommerce, le paiement mobile,
+              une passerelle USSD ou un connecteur MCP.
             </p>
           </div>
 

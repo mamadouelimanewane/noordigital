@@ -387,8 +387,8 @@ export const INTEGRATIONS_CATALOG: IntegrationItem[] = [
     id: "zapier",
     name: "Zapier & Make",
     category: "Automatisation",
-    description: "Connectez Noormarket à +250 outils métiers sans écrire une ligne de code.",
-    badge: "+250 apps",
+    description: "Exemple de connecteur pour les automatisations entre outils.",
+    badge: "Automatisation",
     connected: true,
   },
   {

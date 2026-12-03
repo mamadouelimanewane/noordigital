@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Panel } from "@/components/ui/Surface";
-import { FieldLabel, TextField } from "@/components/ui/FormControls";
 import { useNotify } from "@/components/ui/ToastProvider";
 import {
   ChannelType,
@@ -37,8 +36,6 @@ export function ConsoleDemoPage() {
   const { notify } = useNotify();
   const location = useLocation();
   const [loggedIn, setLoggedIn] = useState(location.pathname === "/console");
-  const [email, setEmail] = useState("demo@tooani.com");
-  const [password, setPassword] = useState("••••••••");
   const [activeTab, setActiveTab] = useState<ConsoleTab>("inbox");
 
   const [threads, setThreads] = useState<UnifiedThread[]>(INITIAL_THREADS);
@@ -50,15 +47,6 @@ export function ConsoleDemoPage() {
     document.title = "Console Omnicanale & IA | Noormarket";
     window.scrollTo(0, 0);
   }, []);
-
-  const handleLogin = (ev: FormEvent) => {
-    ev.preventDefault();
-    setLoggedIn(true);
-    notify({
-      title: "Connecté à la console omnicanale Noormarket",
-      description: "Fil unique, Power Dialer, IA 3 temps, USSD, Mobile Money & MCP actifs.",
-    });
-  };
 
   const handleAddMessage = (
     threadId: string,
@@ -168,38 +156,11 @@ export function ConsoleDemoPage() {
         <Panel className="w-full max-w-md p-6 shadow-large sm:p-8">
           <img src="/images/noormarket-logo.svg" alt="Noormarket" className="mx-auto mb-6 h-8" />
           <h1 className="text-center text-2xl font-black text-foreground">
-            Connexion à Noormarket Pro
+            Découvrir la console Noormarket
           </h1>
           <p className="mt-2 text-center text-sm text-muted-foreground">
-            Accédez à votre centre de contact omnicanal (Appels, WhatsApp, TikTok, IA, USSD &
-            Mobile Money).
+            Explorez les appels, la messagerie et les paiements avec des données fictives.
           </p>
-
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
-            <div className="space-y-1.5">
-              <FieldLabel htmlFor="login-email">Email professionnel</FieldLabel>
-              <TextField
-                id="login-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-1.5">
-              <FieldLabel htmlFor="login-pass">Mot de passe</FieldLabel>
-              <TextField
-                id="login-pass"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <Button type="submit" size="lg" className="w-full font-bold">
-              Se connecter à la console
-            </Button>
-          </form>
 
           <Button
             type="button"
@@ -231,7 +192,7 @@ export function ConsoleDemoPage() {
               <img src="/images/noormarket-logo-white.svg" alt="Noormarket" className="h-7" />
             </Link>
             <span className="rounded-full bg-brand-bright px-3 py-0.5 text-xs font-bold text-primary">
-              Workspace Omnicanal & IA — Démo complète
+              Console de démonstration — données fictives
             </span>
           </div>
 
@@ -242,7 +203,7 @@ export function ConsoleDemoPage() {
               size="sm"
               className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
             >
-              <Link to="/integrations">+250 Intégrations</Link>
+              <Link to="/integrations">Catalogue des intégrations</Link>
             </Button>
             <Button
               asChild

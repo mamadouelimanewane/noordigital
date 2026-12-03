@@ -367,7 +367,7 @@ export function SolutionsPage() {
               to="/integrations"
               className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-primary/40 px-5 py-3 text-sm font-bold text-primary hover:bg-primary/5"
             >
-              Voir les +250 intégrations <ArrowRight className="h-4 w-4" />
+              Voir le catalogue des intégrations <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
