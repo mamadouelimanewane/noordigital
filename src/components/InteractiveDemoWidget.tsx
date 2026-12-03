@@ -84,7 +84,7 @@ export function InteractiveDemoWidget() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-bold text-primary">
                 <PhoneCall className="h-4 w-4 animate-pulse" />
-                Appel entrant • +225 07 08 42 19 30 (Abidjan)
+                Appel entrant • +221 77 000 00 01 (Dakar)
               </div>
               <span className="rounded-full bg-home-mint px-2.5 py-0.5 text-xs font-bold text-primary">
                 Étape {step + 1}/3
@@ -101,7 +101,7 @@ export function InteractiveDemoWidget() {
                   Avant l'appel — Contexte CRM
                 </p>
                 <p className="mt-1 text-foreground">
-                  Kouamé Yao (Ivoire Distribution) a déjà échangé sur TikTok & WhatsApp pour 12
+                  Kouamé Yao (Teranga Distribution) a déjà échangé sur TikTok & WhatsApp pour 12
                   licences Business.
                 </p>
               </div>
@@ -248,7 +248,7 @@ export function InteractiveDemoWidget() {
             </Button>
             {step >= 1 && (
               <div className="mt-3 rounded-lg border border-brand-bright/40 bg-home-mint p-3 text-xs font-semibold text-primary">
-                <Sparkles className="mb-1 inline h-3.5 w-3.5" /> WhatsApp envoyé à +225 05 64... :
+                <Sparkles className="mb-1 inline h-3.5 w-3.5" /> WhatsApp envoyé à +221 77 000… :
                 « Désolé d'avoir manqué votre appel ! Souhaitez-vous parler à notre Agent IA ou
                 être rappelé dans 5 min ? »
               </div>
@@ -263,14 +263,14 @@ export function InteractiveDemoWidget() {
             <div className="mt-3 rounded-lg bg-black/30 p-3 font-mono text-xs leading-relaxed">
               {ussdChoice === null && (
                 <>
-                  <p>Bienvenue chez Noormarket CI (*380#)</p>
+                  <p>Bienvenue chez Noormarket Sénégal (*380#)</p>
                   <p className="mt-1">1. Suivre ma commande</p>
                   <p>2. Payer par Mobile Money</p>
                   <p>3. Recevoir 500 FCFA Airtime démo</p>
                 </>
               )}
               {ussdChoice === "1" && (
-                <p>Commande #CMD-4821 : En cours de livraison à Cocody. Livreur : +225 07...</p>
+                <p>Commande #CMD-4821 : En cours de livraison à Dakar-Plateau. Livreur : +221 77…</p>
               )}
               {ussdChoice === "2" && (
                 <p>Entrez votre code PIN Wave/OM pour valider 10 500 FCFA.</p>

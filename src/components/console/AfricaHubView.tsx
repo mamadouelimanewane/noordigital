@@ -19,7 +19,7 @@ export function AfricaHubView({
     "Paiement Mobile Money"
   );
   const [provider, setProvider] = useState<"Wave" | "Orange Money" | "MTN MoMo" | "Moov">("Wave");
-  const [recipient, setRecipient] = useState("+225 07 08 42 19 30");
+  const [recipient, setRecipient] = useState("+221 77 000 00 01");
   const [amount, setAmount] = useState("10 500 FCFA");
 
   const handleTxSubmit = (ev: FormEvent) => {
@@ -69,7 +69,7 @@ export function AfricaHubView({
             {currentScreen === "1" && (
               <>
                 <p className="font-bold text-brand-bright">Suivi commande #CMD-4821</p>
-                <p className="mt-2">Statut : En cours de livraison (Abidjan Cocody).</p>
+                <p className="mt-2">Statut : En cours de livraison (Dakar, Plateau).</p>
                 <p className="mt-1">0. Retour</p>
               </>
             )}
@@ -84,7 +84,7 @@ export function AfricaHubView({
             {currentScreen === "3" && (
               <>
                 <p className="font-bold text-brand-bright">Rappel programmé</p>
-                <p className="mt-2">Un agent à Abidjan vous rappelle sous 2 minutes.</p>
+                <p className="mt-2">Un agent à Dakar vous rappelle sous 2 minutes.</p>
                 <p className="mt-1">0. Retour</p>
               </>
             )}

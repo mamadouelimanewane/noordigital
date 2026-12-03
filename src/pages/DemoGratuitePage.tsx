@@ -91,7 +91,7 @@ const DEMO_FAQ = [
   },
   {
     q: "Quels numéros sont disponibles ?",
-    a: "Des numéros locaux en Côte d'Ivoire. Le Sénégal arrive bientôt.",
+    a: "Contactez-nous pour connaître la disponibilité des numéros locaux au Sénégal.",
   },
 ];
 
@@ -506,8 +506,8 @@ export function DemoGratuitePage() {
                   <div className="text-sm text-muted-foreground">Entreprises africaines</div>
                 </Panel>
                 <Panel className="p-4 text-center">
-                  <div className="mb-1 text-lg font-bold text-primary">Côte d'Ivoire</div>
-                  <div className="text-sm text-muted-foreground">Sénégal bientôt</div>
+                  <div className="mb-1 text-lg font-bold text-primary">Sénégal</div>
+                  <div className="text-sm text-muted-foreground">Marché cible</div>
                 </Panel>
               </div>
             </div>

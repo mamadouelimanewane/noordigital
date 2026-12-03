@@ -133,7 +133,7 @@ export function HybridQueueView({ agents }: { agents: QueueAgent[] }) {
             </div>
 
             <div className="rounded-lg bg-secondary/60 p-3 leading-relaxed text-foreground">
-              <strong>Résumé transmis automatiquement :</strong> Client : Groupe Horizon Abidjan •
+              <strong>Résumé transmis automatiquement :</strong> Client : Groupe Horizon Dakar •
               Besoin : 20 postes SIP + WhatsApp API • Budget validé • Demande validation contrat.
             </div>
 

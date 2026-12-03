@@ -24,7 +24,7 @@ const SOLUTIONS = [
     imageAlt: "Tableau de bord des appels Noormarket",
     description: "Des numéros locaux et internationaux avec une qualité d'appel exceptionnelle.",
     points: [
-      "Numéros locaux en Côte d'Ivoire",
+      "Disponibilité des numéros locaux sur demande",
       "Appels entrants et sortants",
       "Messagerie vocale et rappel",
       "Supervision des appels",
@@ -311,12 +311,12 @@ export function SolutionsPage() {
           <div className="relative overflow-hidden rounded-2xl">
             <img
               src="/images/home-contact-center.jpg"
-              alt="Entreprise ivoirienne utilisant Noormarket"
+              alt="Illustration d'une équipe en entreprise"
               className="h-64 w-full object-cover sm:h-72"
               loading="lazy"
             />
             <span className="absolute bottom-4 left-4 rounded-full bg-card/95 px-4 py-2 text-sm font-bold text-primary shadow-soft">
-              Des entreprises ivoiriennes nous font déjà confiance !
+              La communication client en pratique
             </span>
           </div>
           <figure>
@@ -334,7 +334,7 @@ export function SolutionsPage() {
               />
               <div>
                 <div className="font-bold">Aminata Koné</div>
-                <div className="text-sm text-muted-foreground">Directrice, PME à Abidjan</div>
+                <div className="text-sm text-muted-foreground">Directrice de PME</div>
               </div>
             </figcaption>
           </figure>

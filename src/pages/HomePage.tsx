@@ -76,7 +76,7 @@ const SHOWCASE_TABS = [
     panelDescription:
       "Passez et recevez vos appels professionnels depuis une seule interface. Attribuez des numéros locaux, enregistrez les conversations et retrouvez leur historique.",
     benefits: [
-      "Numéros locaux en Côte d’Ivoire",
+      "Disponibilité des numéros locaux sur demande",
       "Appels entrants et sortants",
       "Enregistrement et transcription",
       "Intégration avec votre CRM",

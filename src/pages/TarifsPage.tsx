@@ -151,7 +151,7 @@ const TARIFS_FAQ = [
   {
     question: "Que se passe-t-il si je dépasse mes minutes incluses ?",
     answer:
-      "Vos appels ne sont pas coupés. Au-delà du forfait, chaque minute locale en Côte d’Ivoire est facturée à 55 FCFA. Des packs de minutes supplémentaires sont aussi disponibles à tarifs dégressifs.",
+      "Vos appels ne sont pas coupés. Contactez-nous pour connaître le tarif applicable aux minutes locales hors forfait au Sénégal. Des packs de minutes supplémentaires sont aussi disponibles à tarifs dégressifs.",
   },
   {
     question: "Y a-t-il un engagement de durée ?",

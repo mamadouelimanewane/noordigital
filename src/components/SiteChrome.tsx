@@ -62,7 +62,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
     color: "call",
     featuresTitle: "Fonctionnalités principales",
     features: [
-      { title: "Numéros locaux", text: "Côte d'Ivoire, Sénégal bientôt" },
+      { title: "Numéros locaux", text: "Disponibilité sur demande" },
       { title: "SIP Trunk", text: "Intégrez votre infrastructure existante" },
       { title: "SDA (Standard automatique)", text: "Orientez vos appels intelligemment" },
       { title: "Enregistrement des appels", text: "Pour un meilleur suivi" },
@@ -77,7 +77,7 @@ export const MEGA_PRODUCTS: MegaProduct[] = [
       imageAlt: "Interface Noormarket pour les appels professionnels sur ordinateur et mobile",
       cards: [
         { icon: Signal, lines: ["Qualité HD", ""] },
-        { icon: Globe, lines: ["Disponible", "en Côte d'Ivoire"] },
+        { icon: Globe, lines: ["Pour les équipes", "au Sénégal"] },
         { icon: Link2, lines: ["Compatible", "avec vos outils"] },
       ],
     },
@@ -711,7 +711,7 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5" /> contact@tooani.com
               </a>
               <div className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5" /> Abidjan, Côte d'Ivoire
+                <MapPin className="h-3.5 w-3.5" /> Sénégal
               </div>
             </div>
           </div>

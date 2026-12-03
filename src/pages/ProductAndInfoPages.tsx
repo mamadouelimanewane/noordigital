@@ -35,7 +35,7 @@ const EXTRA_PRODUCT_DETAILS: Record<
     badge: "Téléphonie Cloud",
     title: "Des appels professionnels sans frontières",
     subtitle:
-      "Numéros locaux en Côte d'Ivoire, standard SVI intelligent, enregistrement HD et supervision en temps réel.",
+      "Téléphonie cloud au Sénégal, standard SVI intelligent, enregistrement HD et supervision en temps réel.",
     image: "/images/visuel-appels.png",
     features: MEGA_PRODUCTS[0].features,
   },
@@ -115,7 +115,7 @@ const EXTRA_PRODUCT_DETAILS: Record<
     badge: "Numéros Virtuels",
     title: "Soyez joignable localement et à l'international",
     subtitle:
-      "Obtenez des numéros fixes et mobiles en Côte d'Ivoire (Sénégal bientôt) en quelques minutes.",
+      "Renseignez-vous sur la disponibilité des numéros fixes et mobiles au Sénégal.",
     image: "/images/visuel-appels.png",
     features: MEGA_PRODUCTS[0].features,
   },
@@ -131,7 +131,7 @@ const EXTRA_PRODUCT_DETAILS: Record<
     badge: "Support Client",
     title: "Un accompagnement local et réactif",
     subtitle:
-      "Notre équipe basée à Abidjan vous accompagne en français pour le déploiement et la formation.",
+      "Notre équipe vous accompagne en français pour le déploiement et la formation.",
     image: "/images/home-support.jpg",
     features: MEGA_PRODUCTS[0].features,
   },
@@ -237,7 +237,7 @@ export function ContactPage() {
               Parlons de votre communication client
             </h1>
             <p className="mt-4 text-muted-foreground">
-              Une question sur nos offres, les numéros locaux en Côte d’Ivoire ou nos intégrations ?
+              Une question sur nos offres, les numéros locaux au Sénégal ou nos intégrations ?
               Échangez directement avec notre équipe.
             </p>
             <div className="mt-8 space-y-4">
@@ -251,7 +251,7 @@ export function ContactPage() {
               </div>
               <div className="flex items-center gap-3 text-sm font-medium">
                 <MapPin className="h-5 w-5 text-primary" />
-                Abidjan, Côte d'Ivoire
+                Sénégal
               </div>
             </div>
           </div>
@@ -363,7 +363,7 @@ export function AboutPage() {
     <GenericInfoPage
       badge="À propos"
       title="La communication intelligente pensée pour les PME africaines"
-      description="Basée à Abidjan, l'équipe Noormarket réunit téléphonie cloud, WhatsApp Business, SMS, CRM et IA conversationnelle pour aider les entreprises d'Afrique de l'Ouest à accélérer leur croissance."
+      description="L'équipe Noormarket réunit téléphonie cloud, WhatsApp Business, SMS, CRM et IA conversationnelle pour aider les entreprises d'Afrique de l'Ouest à accélérer leur croissance."
       cards={[
         {
           icon: Users,
@@ -373,7 +373,7 @@ export function AboutPage() {
         {
           icon: ShieldCheck,
           title: "Infrastructure locale & fiable",
-          text: "Numéros locaux en Côte d'Ivoire, Sénégal bientôt, qualité audio HD et SLA 99,9 %.",
+          text: "Téléphonie cloud pour les équipes au Sénégal, qualité audio HD et SLA 99,9 %.",
         },
         {
           icon: Headphones,
@@ -422,7 +422,7 @@ export function ResourcesPage({ section = "Ressources" }: { section?: string }) 
         {
           icon: BookOpen,
           title: "Guides Téléphonie & WhatsApp",
-          text: "Bonnes pratiques pour déployer votre standard cloud et la WhatsApp Business API en Côte d'Ivoire.",
+          text: "Bonnes pratiques pour déployer votre standard cloud et la WhatsApp Business API au Sénégal.",
         },
         {
           icon: Users,
@@ -448,7 +448,7 @@ export function CreditsPricingPage() {
       cards={[
         {
           icon: Phone,
-          title: "Minutes locales Côte d'Ivoire",
+          title: "Minutes locales au Sénégal",
           text: "55 FCFA / minute au-delà du forfait inclus, avec packs dégressifs pour les grands volumes.",
         },
         {
@@ -495,7 +495,7 @@ export function LegalPage({ kind }: { kind: "cgu" | "privacy" }) {
         {
           icon: Mail,
           title: "Contact DPO & Support",
-          text: "Pour toute question relative à vos données : contact@tooani.com — Abidjan, Côte d'Ivoire.",
+          text: "Pour toute question relative à vos données : contact@tooani.com.",
         },
       ]}
     />

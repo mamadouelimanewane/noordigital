@@ -30,7 +30,7 @@ export function PowerDialerView({
   const [inCall, setInCall] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [autoMissedWhatsapp, setAutoMissedWhatsapp] = useState(true);
-  const [clickToCallNum, setClickToCallNum] = useState("+225 07 78 31 83 86");
+  const [clickToCallNum, setClickToCallNum] = useState("+221 77 542 11 08");
   const [missedLogs, setMissedLogs] = useState<string[]>([]);
 
   useEffect(() => {
