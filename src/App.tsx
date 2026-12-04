@@ -1,3 +1,5 @@
+import { CourierOrderPage } from "@/pages/CourierOrderPage";
+import { CustomerOrderPage, PaymentReturnPage } from "@/pages/CustomerOrderPage";
 import { WorkspacePage } from "@/pages/WorkspacePage";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -44,6 +46,9 @@ export default function App() {
           <Route path="/a-propos" element={<AboutPage />} />
           <Route path="/connexion" element={<WorkspacePage />} />
           <Route path="/espace" element={<WorkspacePage />} />
+          <Route path="/commande/:token" element={<CustomerOrderPage />} />
+          <Route path="/livraison/:token" element={<CourierOrderPage />} />
+          <Route path="/paiement-retour" element={<PaymentReturnPage />} />
           <Route path="/console" element={<ConsoleDemoPage />} />
           <Route path="/cgu" element={<LegalPage kind="cgu" />} />
           <Route path="/confidentialite" element={<LegalPage kind="privacy" />} />

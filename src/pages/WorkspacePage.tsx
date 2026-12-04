@@ -24,7 +24,8 @@ function Account({ client }: { client: SupabaseClient }) {
   const [workspaceId, setWorkspaceId] = useState("");
   const userId = session?.user.id;
   const memberships = loaded?.userId === userId ? loaded?.rows ?? null : null;
-  const activeWorkspace = memberships?.find(({ workspaces }) => workspaces?.id === workspaceId)?.workspaces;
+  const activeMembership = memberships?.find(({ workspaces }) => workspaces?.id === workspaceId);
+  const activeWorkspace = activeMembership?.workspaces;
 
   useEffect(() => {
     const { data: { subscription } } = client.auth.onAuthStateChange((_event, next) =>
@@ -138,7 +139,8 @@ function Account({ client }: { client: SupabaseClient }) {
             </ul>
           ) : <p className="text-muted-foreground">Vous n’avez encore aucun espace.</p>}
           {activeWorkspace && userId && (
-            <WorkspaceOrders key={userId + activeWorkspace.id} client={client} workspaceId={activeWorkspace.id} />
+            <WorkspaceOrders key={userId + activeWorkspace.id} client={client} workspaceId={activeWorkspace.id}
+              userId={userId} canCloseCash={activeMembership?.role !== "agent"} />
           )}
           <form onSubmit={createWorkspace} className="space-y-3">
             <FieldLabel htmlFor="workspace-name">Nom de l’entreprise</FieldLabel>
@@ -163,7 +165,7 @@ function Account({ client }: { client: SupabaseClient }) {
 export function WorkspacePage() {
   useEffect(() => { document.title = "Espace entreprise | Noormarket"; }, []);
   return (
-    <main className="mx-auto min-h-screen max-w-xl px-4 py-12">
+    <main className="mx-auto min-h-screen max-w-3xl px-4 py-12">
       <Link to="/" aria-label="Noormarket, accueil">
         <img src="/images/noormarket-logo.svg" alt="Noormarket" className="mb-6 h-8" />
       </Link>
