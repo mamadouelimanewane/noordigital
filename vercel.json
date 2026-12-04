@@ -1,11 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": { "api/whatsapp-draft.js": { "maxDuration": 60 } },
+  "functions": {
+    "api/whatsapp-draft.js": { "maxDuration": 60 }
+  },
   "headers": [
     {
       "source": "/:page(commande|livraison)/:token",
-      "functions": { "api/whatsapp-draft.js": { "maxDuration": 60 } },
-  "headers": [
+      "headers": [
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "no-store" }
